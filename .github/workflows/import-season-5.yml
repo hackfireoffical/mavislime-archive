@@ -1,0 +1,101 @@
+name: Import MaviSlime Season 5 from Dosya.co
+
+on:
+  workflow_dispatch:
+    inputs:
+      direct_download_url:
+        description: "Direct HTTPS file URL (not the Dosya.co HTML page)"
+        required: true
+        type: string
+      release_tag:
+        description: "GitHub Release tag"
+        required: true
+        default: "mavislime-season-5"
+        type: string
+      asset_name:
+        description: "Name for the uploaded archive"
+        required: true
+        default: "MaviSlime_Sezon_5_Mod_Paketi_1.7.10.rar"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    name: Download and publish archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate inputs
+        env:
+          DOWNLOAD_URL: ${{ inputs.direct_download_url }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          python - <<'PY'
+          import os
+          from urllib.parse import urlparse
+
+          url = urlparse(os.environ["DOWNLOAD_URL"])
+          if url.scheme != "https" or not url.hostname:
+              raise SystemExit("The download URL must be a valid HTTPS URL.")
+          if url.username or url.password:
+              raise SystemExit("URLs containing embedded credentials are not accepted.")
+          tag = os.environ["RELEASE_TAG"]
+          if not tag or any(c in tag for c in " /\\\\"):
+              raise SystemExit("Invalid release tag.")
+          name = os.environ["ASSET_NAME"]
+          if not name.lower().endswith(".rar") or "/" in name or "\\\\" in name:
+              raise SystemExit("Asset name must be a simple .rar filename.")
+          PY
+
+      - name: Download archive
+        env:
+          DOWNLOAD_URL: ${{ inputs.direct_download_url }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          set -euo pipefail
+          curl --location --fail --show-error \
+            --retry 2 --retry-delay 3 --connect-timeout 30 --max-time 1200 \
+            --proto '=https' --proto-redir '=https' \
+            --user-agent "Mozilla/5.0 (compatible; MaviSlimeArchiveBot/1.0)" \
+            "$DOWNLOAD_URL" --output "$RUNNER_TEMP/$ASSET_NAME"
+
+          FILE="$RUNNER_TEMP/$ASSET_NAME"
+          SIZE="$(stat -c '%s' "$FILE")"
+          if [ "$SIZE" -lt 1000000 ]; then
+            echo "::error::Downloaded file is unexpectedly small. Dosya.co may have returned an HTML page, countdown, or CAPTCHA instead of the archive."
+            echo "Open the Dosya.co page in a browser, complete its normal download process, and provide the final direct HTTPS file URL."
+            exit 1
+          fi
+
+          # RAR signatures: RAR4 = 52 61 72 21 1A 07 00; RAR5 = 52 61 72 21 1A 07 01 00
+          SIGNATURE="$(od -An -tx1 -N8 "$FILE" | tr -d ' \\n')"
+          case "$SIGNATURE" in
+            526172211a0700*|526172211a0701*) ;;
+            *)
+              echo "::error::The downloaded response is not a RAR archive. It may be a Dosya.co webpage or CAPTCHA."
+              file "$FILE" || true
+              exit 1
+              ;;
+          esac
+
+          echo "Archive validated: $SIZE bytes"
+          echo "ASSET_PATH=$FILE" >> "$GITHUB_ENV"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$ASSET_PATH" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$ASSET_PATH" \
+              --title "MaviSlime Season 5 — Minecraft 1.7.10" \
+              --notes "Archived MaviSlime Season 5 modpack. Original source: Dosya.co. Please respect the original creators' permissions and credits."
+          fi
+          echo "Release published: https://github.com/${{ github.repository }}/releases/tag/$RELEASE_TAG"
