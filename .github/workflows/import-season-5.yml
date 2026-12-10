@@ -27,6 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Validate inputs
         env:
           DOWNLOAD_URL: ${{ inputs.direct_download_url }}
@@ -43,10 +46,10 @@ jobs:
           if url.username or url.password:
               raise SystemExit("URLs containing embedded credentials are not accepted.")
           tag = os.environ["RELEASE_TAG"]
-          if not tag or any(c in tag for c in " /\\\\"):
+          if not tag or any(c in tag for c in " /\\"):
               raise SystemExit("Invalid release tag.")
           name = os.environ["ASSET_NAME"]
-          if not name.lower().endswith(".rar") or "/" in name or "\\\\" in name:
+          if not name.lower().endswith(".rar") or "/" in name or "\\" in name:
               raise SystemExit("Asset name must be a simple .rar filename.")
           PY
 
@@ -65,17 +68,15 @@ jobs:
           FILE="$RUNNER_TEMP/$ASSET_NAME"
           SIZE="$(stat -c '%s' "$FILE")"
           if [ "$SIZE" -lt 1000000 ]; then
-            echo "::error::Downloaded file is unexpectedly small. Dosya.co may have returned an HTML page, countdown, or CAPTCHA instead of the archive."
-            echo "Open the Dosya.co page in a browser, complete its normal download process, and provide the final direct HTTPS file URL."
+            echo "::error::Downloaded file is unexpectedly small. The host may have returned an HTML page instead of the archive."
             exit 1
           fi
 
-          # RAR signatures: RAR4 = 52 61 72 21 1A 07 00; RAR5 = 52 61 72 21 1A 07 01 00
           SIGNATURE="$(od -An -tx1 -N8 "$FILE" | tr -d ' \\n')"
           case "$SIGNATURE" in
             526172211a0700*|526172211a0701*) ;;
             *)
-              echo "::error::The downloaded response is not a RAR archive. It may be a Dosya.co webpage or CAPTCHA."
+              echo "::error::The downloaded response is not a RAR archive."
               file "$FILE" || true
               exit 1
               ;;
@@ -96,6 +97,6 @@ jobs:
           else
             gh release create "$RELEASE_TAG" "$ASSET_PATH" \
               --title "MaviSlime Season 5 — Minecraft 1.7.10" \
-              --notes "Archived MaviSlime Season 5 modpack. Original source: Dosya.co. Please respect the original creators' permissions and credits."
+              --notes "Archived MaviSlime Season 5 modpack. Original source: tmpfiles.org. Please respect the original creators' permissions and credits."
           fi
           echo "Release published: https://github.com/${{ github.repository }}/releases/tag/$RELEASE_TAG"
