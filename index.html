@@ -1,324 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101812">
-  <meta name="description" content="The MaviSlime Minecraft modpack archive. Revisit the seasons, download the packs, and help preserve the series.">
-  <title>MaviSlime Archive — The Seasons</title>
-  <style>
-/* Generated using AppDeploy UI skill */
-:root {
-  color-scheme: dark;
-  --bg: #101812;
-  --panel: #18251c;
-  --panel-2: #202f24;
-  --lime: #b7ed62;
-  --lime-soft: #d7f6a4;
-  --cream: #f0edda;
-  --muted: #9da997;
-  --line: rgba(215,246,164,.16);
-  --pixel: "Courier New", monospace;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: var(--cream);
-  background:
-    radial-gradient(ellipse at 75% 4%, rgba(116,166,63,.16), transparent 34rem),
-    radial-gradient(ellipse at 5% 45%, rgba(71,115,68,.10), transparent 30rem),
-    var(--bg);
-  font-family: Georgia, "Times New Roman", serif;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .16;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
-  z-index: 5;
-}
-a { color: inherit; }
-.wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
-.topbar {
-  height: 74px; display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 1px solid var(--line); position: relative; z-index: 2;
-}
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand-mark {
-  width: 36px; height: 36px; display: grid; place-items: center;
-  background: var(--lime); color: #172114; font: 900 18px var(--pixel);
-  box-shadow: 4px 4px 0 #536c37;
-}
-.brand-name { font: 800 17px var(--pixel); letter-spacing: -1px; color: var(--lime-soft); }
-.brand-sub { display: block; color: var(--muted); font: 10px var(--pixel); letter-spacing: 1.5px; margin-top: 3px; }
-nav { display: flex; gap: 28px; align-items: center; }
-nav a { text-decoration: none; color: #c1cbb9; font: 12px var(--pixel); transition: color .2s; }
-nav a:hover { color: var(--lime); }
-.github-link {
-  border: 1px solid var(--line); padding: 10px 13px; border-radius: 3px;
-  color: var(--lime-soft); font: 11px var(--pixel); text-decoration: none;
-}
-.hero { padding: 82px 0 70px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
-.eyebrow { color: var(--lime); font: 11px var(--pixel); letter-spacing: 2px; text-transform: uppercase; }
-.eyebrow::before { content: "■"; margin-right: 10px; font-size: 8px; }
-h1 { margin: 19px 0 18px; font-size: clamp(48px, 7vw, 82px); line-height: .96; letter-spacing: -4px; font-weight: 700; }
-h1 span { color: var(--lime); font-style: italic; }
-.hero-copy { max-width: 520px; color: #b3bdae; font-size: 17px; line-height: 1.7; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.button {
-  display: inline-flex; align-items: center; gap: 10px; padding: 14px 18px;
-  text-decoration: none; font: 12px var(--pixel); border-radius: 3px; transition: transform .2s, background .2s;
-}
-.button:hover { transform: translateY(-3px); }
-.primary { background: var(--lime); color: #152014; box-shadow: 4px 4px 0 #526d35; }
-.secondary { border: 1px solid var(--line); color: var(--cream); }
-.hero-art {
-  min-height: 300px; position: relative; display: grid; place-items: center;
-  background: linear-gradient(145deg, rgba(184,229,111,.09), rgba(20,35,23,.15));
-  border: 1px solid var(--line); overflow: hidden;
-}
-.hero-art::before, .hero-art::after { content: ""; position: absolute; background: rgba(183,237,98,.07); }
-.hero-art::before { width: 260px; height: 260px; border-radius: 50%; filter: blur(1px); }
-.hero-art::after { width: 100%; height: 1px; top: 72%; }
-.slime {
-  width: 150px; height: 118px; position: relative; z-index: 1;
-  background: linear-gradient(145deg, #d6ff83 0%, #a5e64d 55%, #5e9d35 100%);
-  border-radius: 48% 52% 38% 38% / 52% 55% 45% 48%;
-  box-shadow: inset -14px -12px 0 rgba(43,91,32,.16), 0 25px 55px rgba(137,206,68,.22);
-  animation: bob 4s ease-in-out infinite;
-}
-.slime::before, .slime::after { content: ""; position: absolute; top: 46px; width: 12px; height: 17px; background: #29432a; border-radius: 2px; }
-.slime::before { left: 43px; } .slime::after { right: 43px; }
-.slime-mouth { position: absolute; z-index: 2; top: 73px; left: 68px; width: 14px; height: 6px; border-bottom: 3px solid #29432a; border-radius: 50%; }
-.spark { position: absolute; color: var(--lime); font: 20px var(--pixel); }
-.s1 { top: 48px; left: 18%; } .s2 { right: 17%; top: 23%; font-size: 13px; } .s3 { right: 22%; bottom: 18%; }
-.art-caption { position: absolute; bottom: 18px; left: 20px; color: #9cac92; font: 10px var(--pixel); letter-spacing: 1px; }
-@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-13px) rotate(2deg); } }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
-.stat { padding: 22px 10px; text-align: center; border-right: 1px solid var(--line); }
-.stat:last-child { border: 0; }
-.stat strong { display: block; color: var(--lime); font: 23px var(--pixel); }
-.stat span { display: block; margin-top: 7px; color: var(--muted); font: 10px var(--pixel); letter-spacing: 1px; }
-.section { padding: 76px 0; }
-.section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 27px; }
-h2 { margin: 10px 0 0; font-size: clamp(32px, 5vw, 46px); letter-spacing: -1.5px; }
-.section-note { color: var(--muted); font: 11px var(--pixel); }
-.toolbar { display: flex; gap: 12px; margin-bottom: 20px; }
-.search {
-  flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 14px;
-  background: #141f17; border: 1px solid var(--line); border-radius: 3px;
-}
-.search input { width: 100%; background: transparent; border: 0; outline: 0; padding: 14px 0; color: var(--cream); font: 13px var(--pixel); }
-.search input::placeholder { color: #71806d; }
-.filter { background: #141f17; border: 1px solid var(--line); color: var(--lime-soft); padding: 0 15px; font: 11px var(--pixel); border-radius: 3px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-.card {
-  position: relative; padding: 21px; min-height: 208px; background: linear-gradient(145deg, #1d2b20, #162219);
-  border: 1px solid var(--line); transition: transform .2s, border-color .2s; overflow: hidden;
-}
-.card:hover { transform: translateY(-4px); border-color: rgba(183,237,98,.5); }
-.card::after { content: attr(data-number); position: absolute; right: 12px; top: 4px; color: rgba(183,237,98,.06); font: 78px var(--pixel); }
-.card-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
-.season-label { color: var(--lime); font: 10px var(--pixel); letter-spacing: 1.5px; }
-.status { padding: 5px 7px; border: 1px solid var(--line); color: #a9b5a2; font: 9px var(--pixel); text-transform: uppercase; }
-.status.ready { color: var(--lime); border-color: rgba(183,237,98,.35); }
-.card h3 { position: relative; z-index: 1; font-size: 23px; margin: 23px 0 7px; }
-.meta { position: relative; z-index: 1; color: var(--muted); font: 10px var(--pixel); }
-.card-bottom { position: absolute; bottom: 18px; left: 21px; right: 21px; display: flex; justify-content: space-between; align-items: center; }
-.file-size { color: #9da997; font: 10px var(--pixel); }
-.download { display: inline-flex; align-items: center; gap: 7px; color: var(--lime); font: 10px var(--pixel); text-decoration: none; }
-.download:hover { color: white; }
-.download.disabled { color: #667263; cursor: default; }
-.loading, .empty { grid-column: 1/-1; padding: 34px; text-align: center; border: 1px dashed var(--line); color: var(--muted); font: 12px var(--pixel); }
-.archive-callout {
-  display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px;
-  border: 1px solid rgba(183,237,98,.22); background: linear-gradient(110deg, rgba(183,237,98,.09), rgba(24,37,28,.55));
-}
-.archive-callout h3 { font-size: 25px; margin: 0 0 8px; }
-.archive-callout p { color: var(--muted); margin: 0; line-height: 1.6; font-size: 14px; }
-footer { border-top: 1px solid var(--line); padding: 28px 0 36px; color: var(--muted); font: 10px var(--pixel); }
-.footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-footer a { color: var(--lime-soft); text-decoration: none; }
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; padding: 58px 0 45px; gap: 28px; }
-  .hero-art { min-height: 230px; }
-  nav { gap: 14px; } nav a:not(.github-link) { display: none; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .section { padding: 58px 0; }
-}
-@media (max-width: 480px) {
-  .wrap { width: min(100% - 28px, 1120px); }
-  h1 { font-size: 53px; letter-spacing: -3px; }
-  .grid { grid-template-columns: 1fr; }
-  .section-head { align-items: start; flex-direction: column; }
-  .toolbar { flex-direction: column; }
-  .filter { min-height: 42px; }
-  .archive-callout { align-items: start; flex-direction: column; }
-  .stat strong { font-size: 18px; }
-}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263d2b">
+<title>MaviSlime — Modpack Archive</title>
+<style>
+:root{color-scheme:dark;--bg:#202820;--panel:#303d30;--line:#52634b;--green:#a6d66b;--text:#e5e8d9;--muted:#aeb8a4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px Arial,sans-serif}
+header,main,footer{width:min(760px,calc(100% - 28px));margin:auto}
+header{padding:24px 0 18px;border-bottom:2px solid var(--line)}
+h1{font-size:28px;margin:0;color:var(--green);letter-spacing:1px}
+header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:25px 0 12px;color:var(--green)}
+#status{font-size:12px;color:var(--muted);margin:0 0 12px}
+.season{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;margin:8px 0;background:var(--panel);border:1px solid var(--line)}
+.name{font-weight:bold}.version{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+a{color:var(--green);font-weight:bold;text-decoration:none;white-space:nowrap}a:hover{text-decoration:underline}
+.missing{color:var(--muted);font-size:12px;white-space:nowrap}
+footer{padding:22px 0 30px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:420px){.season{padding:12px}.name{font-size:14px}a,.missing{font-size:12px}}
+</style>
 </head>
 <body>
-  <header class="wrap topbar">
-    <a class="brand" href="#home" aria-label="MaviSlime Archive home">
-      <span class="brand-mark">M</span>
-      <span><span class="brand-name">MAVISLIME</span><span class="brand-sub">THE MODPACK ARCHIVE</span></span>
-    </a>
-    <nav>
-      <a href="#seasons">SEASONS</a>
-      <a href="#about">ABOUT</a>
-      <a class="github-link" href="https://github.com/hackfireoffical/mavislime-archive" target="_blank" rel="noreferrer">GITHUB ↗</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">A little piece of Minecraft history</div>
-        <h1>The seasons<br>live <span>on.</span></h1>
-        <p class="hero-copy">Remember the worlds, the mods, and the adventures? This is a community archive of MaviSlime's Minecraft modpack seasons — kept together so they don't disappear.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#seasons"><span>EXPLORE SEASONS</span><span>↓</span></a>
-          <a class="button secondary" href="https://github.com/hackfireoffical/mavislime-archive" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="A pixel-inspired green slime mascot">
-        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
-        <div class="slime"><span class="slime-mouth"></span></div>
-        <div class="art-caption">SAVING THE OLD WORLDS, ONE SEASON AT A TIME.</div>
-      </div>
-    </section>
-
-    <section class="wrap stats" aria-label="Archive statistics">
-      <div class="stat"><strong id="available-count">—</strong><span>PACKS AVAILABLE</span></div>
-      <div class="stat"><strong>1.7.10+</strong><span>MODDED MEMORIES</span></div>
-      <div class="stat"><strong>2010s</strong><span>THE NOSTALGIA ERA</span></div>
-    </section>
-
-    <section class="wrap section" id="seasons">
-      <div class="section-head">
-        <div><div class="eyebrow">The collection</div><h2>Browse the seasons</h2></div>
-        <div class="section-note" id="archive-status">CONNECTING TO ARCHIVE…</div>
-      </div>
-      <div class="toolbar">
-        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search a season or Minecraft version…" autocomplete="off"></label>
-        <select class="filter" id="filter" aria-label="Filter seasons"><option value="all">ALL SEASONS</option><option value="available">AVAILABLE</option><option value="missing">MISSING</option></select>
-      </div>
-      <div class="grid" id="season-grid"><div class="loading">LOADING THE OLD FILES…</div></div>
-    </section>
-
-    <section class="wrap section" id="about">
-      <div class="archive-callout">
-        <div><h3>Have a missing season?</h3><p>Help complete the collection. If you have an original MaviSlime pack or useful credits/source information, contribute it to the archive.</p></div>
-        <a class="button primary" href="https://github.com/hackfireoffical/mavislime-archive/issues/new" target="_blank" rel="noreferrer">HELP PRESERVE IT ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© MAVISLIME ARCHIVE · FAN-MADE PRESERVATION PROJECT</span>
-      <span>Not affiliated with Mojang or Microsoft. <a href="https://github.com/hackfireoffical/mavislime-archive">Open source archive ↗</a></span>
-    </div>
-  </footer>
-
-  <script>
-    const owner = 'hackfireoffical';
-    const repo = 'mavislime-archive';
-    const api = `https://api.github.com/repos/${owner}/${repo}`;
-    const grid = document.getElementById('season-grid');
-    const search = document.getElementById('search');
-    const filter = document.getElementById('filter');
-    let seasons = [];
-
-    function sizeLabel(bytes) {
-      if (!bytes) return 'SIZE UNKNOWN';
-      return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.round(bytes / 1024) + ' KB';
-    }
-
-    function seasonFromName(name) {
-      const match = name.match(/MaviSlime\s*Sezon\s*(\d+)\s*Mod\s*Paketi\s*(1\.\d+\.\d+)\.rar/i);
-      return match ? { number: Number(match[1]), version: match[2] } : null;
-    }
-
-    function render() {
-      const term = search.value.trim().toLowerCase();
-      const mode = filter.value;
-      const filtered = seasons.filter(item => {
-        const matchesText = (item.name + ' ' + item.version + ' season ' + item.number).toLowerCase().includes(term);
-        const matchesMode = mode === 'all' || (mode === 'available' ? item.available : !item.available);
-        return matchesText && matchesMode;
-      });
-      grid.innerHTML = '';
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty">NO SEASONS MATCH THAT SEARCH.</div>';
-        return;
-      }
-      for (const item of filtered) {
-        const card = document.createElement('article');
-        card.className = 'card';
-        card.dataset.number = String(item.number).padStart(2, '0');
-        const status = item.available ? '<span class="status ready">● AVAILABLE</span>' : '<span class="status">○ MISSING</span>';
-        const action = item.available
-          ? `<a class="download" href="${item.url}" download><span>DOWNLOAD</span><span>↓</span></a>`
-          : '<span class="download disabled">NOT ARCHIVED YET</span>';
-        card.innerHTML = `
-          <div class="card-top"><span class="season-label">SEASON ${item.number.toString().padStart(2, '0')}</span>${status}</div>
-          <h3>${item.name}</h3>
-          <div class="meta">MINECRAFT ${item.version}</div>
-          <div class="card-bottom"><span class="file-size">${item.available ? sizeLabel(item.size) : 'ARCHIVE INCOMPLETE'}</span>${action}</div>
-        `;
-        grid.appendChild(card);
-      }
-    }
-
-    async function loadArchive() {
-      try {
-        const [contentsResponse, releasesResponse] = await Promise.all([
-          fetch(api + '/contents'),
-          fetch(api + '/releases?per_page=50')
-        ]);
-        if (!contentsResponse.ok) throw new Error('GitHub API unavailable');
-        const contents = await contentsResponse.json();
-        const releases = releasesResponse.ok ? await releasesResponse.json() : [];
-        const map = new Map();
-        for (const file of contents) {
-          const info = seasonFromName(file.name);
-          if (!info) continue;
-          map.set(info.number, {
-            number: info.number, name: 'MaviSlime Season ' + info.number,
-            version: info.version, size: file.size || 0,
-            url: file.download_url, available: Boolean(file.download_url)
-          });
-        }
-        for (const release of releases) {
-          const match = (release.tag_name + ' ' + (release.name || '')).match(/season[- ]?(\d+)/i);
-          if (!match) continue;
-          const number = Number(match[1]);
-          const asset = (release.assets || []).find(file => /\.rar$/i.test(file.name));
-          if (asset) {
-            const previous = map.get(number) || { number, name: 'MaviSlime Season ' + number, version: '1.7.10', size: 0 };
-            map.set(number, { ...previous, size: asset.size, url: asset.browser_download_url, available: true });
-          }
-        }
-        seasons = Array.from({ length: 9 }, (_, index) => {
-          const number = index + 1;
-          return map.get(number) || { number, name: 'MaviSlime Season ' + number, version: '—', size: 0, url: '', available: false };
-        });
-        document.getElementById('available-count').textContent = seasons.filter(item => item.available).length;
-        document.getElementById('archive-status').textContent = 'LIVE FROM GITHUB · ' + seasons.length + ' SEASONS TRACKED';
-        render();
-      } catch (error) {
-        document.getElementById('archive-status').textContent = 'ARCHIVE CONNECTION ISSUE';
-        grid.innerHTML = '<div class="empty">COULDN’T LOAD THE LIVE ARCHIVE. Try refreshing in a moment.</div>';
-      }
-    }
-    search.addEventListener('input', render);
-    filter.addEventListener('change', render);
-    loadArchive();
-  </script>
+<header><h1>MaviSlime Archive</h1><p>Minecraft modpack seasons · Original files preserved</p></header>
+<main>
+<h2>Seasons 3–8</h2>
+<p id="status">Loading archive…</p>
+<div id="seasons"></div>
+</main>
+<footer>Fan-made archive. Not affiliated with Mojang or Microsoft. <a href="https://github.com/hackfireoffical/mavislime-archive">GitHub repository</a></footer>
+<script>
+const api='https://api.github.com/repos/hackfireoffical/mavislime-archive';
+const list=document.getElementById('seasons');
+const versions={3:'1.7.10',4:'1.7.10',5:'1.7.10',6:'1.7.10',7:'1.7.10',8:'1.12.2'};
+function seasonNumber(name){const m=name.match(/MaviSlime.*?(?:Sezon|Season)[ _-]*(\d+)/i);return m?Number(m[1]):null}
+function show(items){
+ list.innerHTML='';
+ for(let n=3;n<=8;n++){
+  const item=items[n];
+  const row=document.createElement('div');row.className='season';
+  const info=document.createElement('div');
+  const title=document.createElement('span');title.className='name';title.textContent='Season '+n;
+  const version=document.createElement('span');version.className='version';version.textContent='Minecraft '+versions[n];
+  info.append(title,version);row.append(info);
+  if(item){const link=document.createElement('a');link.href=item.url;link.textContent='DOWNLOAD ↓';link.setAttribute('download','');row.append(link)}
+  else{const missing=document.createElement('span');missing.className='missing';missing.textContent='NOT FOUND';row.append(missing)}
+  list.append(row);
+ }
+}
+async function load(){
+ try{
+  const [filesRes,releasesRes]=await Promise.all([fetch(api+'/contents'),fetch(api+'/releases?per_page=50')]);
+  if(!filesRes.ok)throw Error('GitHub API error');
+  const files=await filesRes.json(),releases=releasesRes.ok?await releasesRes.json():[];
+  const found={};
+  for(const f of files){const n=seasonNumber(f.name);if(n>=3&&n<=8&&f.download_url)found[n]={url:f.download_url}}
+  for(const r of releases){const n=seasonNumber(r.tag_name+' '+(r.name||''));if(n>=3&&n<=8){const a=(r.assets||[]).find(x=>/\.rar$/i.test(x.name));if(a)found[n]={url:a.browser_download_url}}}
+  show(found);document.getElementById('status').textContent='Available downloads are linked below.';
+ }catch(e){document.getElementById('status').textContent='Could not load the archive. Refresh to try again.';show({})}
+}
+load();
+</script>
 </body>
 </html>
