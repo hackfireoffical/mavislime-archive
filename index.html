@@ -240,7 +240,7 @@ footer a { color: var(--lime-soft); text-decoration: none; }
     }
 
     function seasonFromName(name) {
-      const match = name.match(/MaviSlime\\s*Sezon\\s*(\\d+)\\s*Mod\\s*Paketi\\s*(1\\.\\d+\\.\\d+)\\.rar/i);
+      const match = name.match(/MaviSlime\s*Sezon\s*(\d+)\s*Mod\s*Paketi\s*(1\.\d+\.\d+)\.rar/i);
       return match ? { number: Number(match[1]), version: match[2] } : null;
     }
 
